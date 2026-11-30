@@ -33,7 +33,7 @@ fun DeedoWalker(modifier: Modifier = Modifier) {
     val t = rememberInfiniteTransition(label = "deedo")
     val walk by t.animateFloat(
         initialValue = 0f, targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(850, easing = LinearEasing)), label = "walk",
+        animationSpec = infiniteRepeatable(tween(700, easing = LinearEasing)), label = "walk",
     )
     val trip by t.animateFloat(
         initialValue = 0f, targetValue = 2f,
@@ -45,79 +45,77 @@ fun DeedoWalker(modifier: Modifier = Modifier) {
     )
     Canvas(modifier = modifier) {
         val u = size.height / 10f
-        val figW = 5f * u
         val facingRight = trip < 1f
         val frac = if (facingRight) trip else 2f - trip
-        val x = frac * (size.width - figW) + figW / 2f
+        val x = frac * (size.width - 7f * u) + 3.5f * u
         val ang = (walk * 2f * PI).toFloat()
-        val bob = abs(sin(ang)) * 0.12f * u
+        val bob = abs(sin(ang)) * 0.15f * u
 
-        val skin = Color(0xFFB8B8B8)
-        val tee = Color(0xFF9C9C9C)
-        val teeDark = Color(0xFF7E7E7E)
-        val pants = Color(0xFF4A4A4A)
-        val pantsBack = Color(0xFF3A3A3A)
-        val hair = Color(0xFF2B2B2B)
-        val shoe = Color(0xFFEDEDED)
+        val skin = Color(0xFFD0D0D0)
+        val tee = Color(0xFFA8A8A8)
+        val teeDark = Color(0xFF858585)
+        val pants = Color(0xFF555555)
+        val pantsBack = Color(0xFF3C3C3C)
+        val hair = Color(0xFF1F1F1F)
+        val shoe = Color(0xFFF5F5F5)
 
         translate(left = x, top = bob) {
             scale(scaleX = if (facingRight) 1f else -1f, scaleY = 1f, pivot = Offset.Zero) {
-                // legs
-                val hipY = 6.0f * u
-                val legLen = 3.6f * u
+                // legs (baggy pants, white sneakers)
+                val hipY = 7.0f * u
+                val legLen = 2.7f * u
                 for (back in listOf(true, false)) {
-                    val a = sin(ang + if (back) PI.toFloat() else 0f) * 0.5f
+                    val a = sin(ang + if (back) PI.toFloat() else 0f) * 0.55f
                     val fx = sin(a) * legLen
                     val fy = hipY + cos(a) * legLen
                     drawLine(
                         if (back) pantsBack else pants, Offset(0f, hipY), Offset(fx, fy),
-                        strokeWidth = 1.5f * u, cap = StrokeCap.Round,
+                        strokeWidth = 1.7f * u, cap = StrokeCap.Round,
                     )
                     drawRoundRect(
-                        shoe, Offset(fx - 0.5f * u, fy - 0.2f * u), Size(1.6f * u, 0.7f * u),
-                        CornerRadius(0.3f * u),
+                        shoe, Offset(fx - 0.5f * u, fy - 0.3f * u), Size(1.9f * u, 0.9f * u),
+                        CornerRadius(0.4f * u),
                     )
                 }
-                // back arm
+                // back arm swings
                 val sa = sin(ang) * 0.6f
                 drawLine(
-                    teeDark, Offset(-0.1f * u, 3.1f * u),
-                    Offset(-0.1f * u + sin(sa) * 2.6f * u, 3.1f * u + cos(sa) * 2.6f * u),
-                    strokeWidth = 0.9f * u, cap = StrokeCap.Round,
+                    teeDark, Offset(-0.2f * u, 4.2f * u),
+                    Offset(-0.2f * u + sin(sa) * 2.4f * u, 4.2f * u + cos(sa) * 2.4f * u),
+                    strokeWidth = 1.1f * u, cap = StrokeCap.Round,
                 )
                 // oversized tee
                 drawRoundRect(
-                    tee, Offset(-1.5f * u, 2.6f * u), Size(3.0f * u, 3.9f * u), CornerRadius(0.6f * u),
+                    tee, Offset(-1.7f * u, 3.7f * u), Size(3.4f * u, 3.6f * u), CornerRadius(0.7f * u),
                 )
-                // neck + head
-                drawLine(skin, Offset(0.3f * u, 2.3f * u), Offset(0.3f * u, 2.8f * u), strokeWidth = 0.6f * u)
-                drawCircle(skin, 0.95f * u, Offset(0.5f * u, 1.6f * u))
-                // nose
-                drawCircle(skin, 0.22f * u, Offset(1.45f * u, 1.65f * u))
-                // curly hair, taper fade at the back of the head
-                drawCircle(hair, 0.55f * u, Offset(-0.1f * u, 0.95f * u))
-                drawCircle(hair, 0.6f * u, Offset(0.35f * u, 0.55f * u))
-                drawCircle(hair, 0.6f * u, Offset(0.9f * u, 0.55f * u))
-                drawCircle(hair, 0.5f * u, Offset(1.2f * u, 0.85f * u))
-                drawCircle(hair, 0.45f * u, Offset(-0.35f * u, 1.45f * u))
-                // front arm: shoulder, elbow, hand at mouth
-                val sh = Offset(0.2f * u, 3.1f * u)
-                val el = Offset(1.1f * u, 4.3f * u)
-                val hand = Offset(1.35f * u, 2.45f * u)
-                drawLine(tee, sh, el, strokeWidth = 1.0f * u, cap = StrokeCap.Round)
-                drawLine(skin, el, hand, strokeWidth = 0.7f * u, cap = StrokeCap.Round)
-                // cigarette + glowing tip
-                val mouth = Offset(1.45f * u, 2.0f * u)
-                val tip = Offset(2.3f * u, 1.85f * u)
-                drawLine(Color(0xFFF0F0F0), mouth, tip, strokeWidth = 0.28f * u, cap = StrokeCap.Round)
-                val glow = 0.6f + 0.4f * sin(puff * 2f * PI.toFloat() * 2f)
-                drawCircle(Color(0xFFB00020).copy(alpha = 0.35f * glow), 0.5f * u, tip)
-                drawCircle(Color(0xFFFF3B30).copy(alpha = glow), 0.2f * u, tip)
-                // smoke
-                for (i in 0..2) {
-                    val ph = (puff + i / 3f) % 1f
-                    val c = Offset(tip.x + ph * 1.0f * u + sin(ph * 9f) * 0.2f * u, tip.y - ph * 1.8f * u)
-                    drawCircle(Color.White.copy(alpha = (1f - ph) * 0.4f), (0.15f + 0.3f * ph) * u, c)
+                // big head, face in profile
+                drawCircle(skin, 1.6f * u, Offset(0.4f * u, 2.3f * u))
+                drawCircle(skin, 0.4f * u, Offset(1.95f * u, 2.5f * u))
+                drawCircle(hair, 0.18f * u, Offset(1.35f * u, 2.1f * u))
+                // curly hair on top, taper fade at the back
+                drawCircle(hair, 0.8f * u, Offset(-0.5f * u, 1.3f * u))
+                drawCircle(hair, 0.85f * u, Offset(0.3f * u, 0.9f * u))
+                drawCircle(hair, 0.85f * u, Offset(1.1f * u, 0.95f * u))
+                drawCircle(hair, 0.7f * u, Offset(1.7f * u, 1.45f * u))
+                drawCircle(hair, 0.65f * u, Offset(-0.9f * u, 2.1f * u))
+                // front arm raised to the mouth
+                val sh = Offset(0.3f * u, 4.2f * u)
+                val el = Offset(1.4f * u, 5.4f * u)
+                val hand = Offset(2.0f * u, 3.5f * u)
+                drawLine(tee, sh, el, strokeWidth = 1.2f * u, cap = StrokeCap.Round)
+                drawLine(skin, el, hand, strokeWidth = 0.9f * u, cap = StrokeCap.Round)
+                // clear cigarette with glowing tip
+                val mouth = Offset(1.9f * u, 3.05f * u)
+                val tip = Offset(3.9f * u, 2.75f * u)
+                drawLine(Color.White, mouth, tip, strokeWidth = 0.45f * u, cap = StrokeCap.Round)
+                val glow = 0.65f + 0.35f * sin(puff * 4f * PI.toFloat())
+                drawCircle(Color(0xFFFF2A2A).copy(alpha = 0.45f * glow), 0.8f * u, tip)
+                drawCircle(Color(0xFFFF4B3A).copy(alpha = glow), 0.35f * u, tip)
+                // smoke curling up
+                for (i in 0..3) {
+                    val ph = (puff + i / 4f) % 1f
+                    val c = Offset(tip.x + ph * 2.0f * u + sin(ph * 8f) * 0.4f * u, tip.y - ph * 2.6f * u)
+                    drawCircle(Color.White.copy(alpha = (1f - ph) * 0.6f), (0.25f + 0.5f * ph) * u, c)
                 }
             }
         }
