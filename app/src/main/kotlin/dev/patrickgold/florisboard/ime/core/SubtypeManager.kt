@@ -22,6 +22,7 @@ import dev.patrickgold.florisboard.ime.keyboard.CurrencySet
 import dev.patrickgold.florisboard.keyboardManager
 import dev.patrickgold.florisboard.lib.FlorisLocale
 import dev.patrickgold.florisboard.lib.devtools.flogDebug
+import dev.patrickgold.florisboard.lib.ext.ExtensionComponentName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -60,14 +61,35 @@ class SubtypeManager(context: Context) {
     init {
         prefs.localization.subtypes.asFlow().collectLatestIn(scope) { listRaw ->
             flogDebug { listRaw }
-            val list = if (listRaw.isNotBlank()) {
+            val decoded = if (listRaw.isNotBlank()) {
                 SubtypeJsonConfig.decodeFromString<List<Subtype>>(listRaw)
             } else {
                 emptyList()
             }
+            // DEEDO: start with English and Arabic when no subtypes are configured yet.
+            val list = if (decoded.isEmpty()) deedoDefaultSubtypes() else decoded
             subtypes = list
             evaluateActiveSubtype(list)
+            if (decoded.isEmpty()) {
+                persistNewSubtypeList(list)
+            }
         }
+    }
+
+    private fun deedoDefaultSubtypes(): List<Subtype> {
+        val english = Subtype.DEFAULT.copy(id = 1001L)
+        val arabic = Subtype(
+            id = 1002L,
+            primaryLocale = FlorisLocale.from("ar", "EG"),
+            secondaryLocales = emptyList(),
+            composer = ExtensionComponentName("org.florisboard.composers", "appender"),
+            currencySet = ExtensionComponentName("org.florisboard.currencysets", "rial"),
+            popupMapping = ExtensionComponentName("org.florisboard.localization", "ar"),
+            layoutMap = SubtypeLayoutMap(
+                characters = ExtensionComponentName("org.florisboard.layouts", "arabic"),
+            ),
+        )
+        return listOf(arabic, english)
     }
 
     private fun persistNewSubtypeList(list: List<Subtype>) = scope.launch {
