@@ -317,8 +317,13 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
         }
     }
 
-    SnyggRow(
+    Box(
         modifier = modifier
+            .fillMaxWidth()
+            .height(FlorisImeSizing.smartbarHeight),
+    ) {
+    SnyggRow(
+        modifier = Modifier
             .fillMaxWidth()
             .height(FlorisImeSizing.smartbarHeight),
     ) {
@@ -363,6 +368,8 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
                 }
             }
         }
+    }
+    DeedoWalker(modifier = Modifier.fillMaxWidth().height(FlorisImeSizing.smartbarHeight))
     }
 }
 
