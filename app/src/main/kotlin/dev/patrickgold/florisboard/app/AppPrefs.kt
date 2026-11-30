@@ -370,7 +370,7 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
     inner class InputFeedback {
         val audioEnabled = boolean(
             key = "input_feedback__audio_enabled",
-            default = true,
+            default = false,
         )
         val audioActivationMode = enum(
             key = "input_feedback__audio_activation_mode",
@@ -382,7 +382,7 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         )
         val audioFeatKeyPress = boolean(
             key = "input_feedback__audio_feat_key_press",
-            default = true,
+            default = false,
         )
         val audioFeatKeyLongPress = boolean(
             key = "input_feedback__audio_feat_key_long_press",
