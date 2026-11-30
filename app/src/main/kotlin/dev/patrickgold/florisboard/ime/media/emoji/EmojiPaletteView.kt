@@ -644,6 +644,7 @@ fun EmojiText(
             modifier = modifier,
             factory = { context ->
                 EmojiTextView(context).also {
+                    it.typeface = androidx.core.content.res.ResourcesCompat.getFont(context, dev.patrickgold.florisboard.R.font.twemoji)
                     it.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSize.value)
                     it.setTextColor(color.toArgb())
                 }
@@ -657,6 +658,7 @@ fun EmojiText(
             modifier = modifier,
             factory = { context ->
                 TextView(context).also {
+                    it.typeface = androidx.core.content.res.ResourcesCompat.getFont(context, dev.patrickgold.florisboard.R.font.twemoji)
                     it.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSize.value)
                     it.setTextColor(color.toArgb())
                 }
