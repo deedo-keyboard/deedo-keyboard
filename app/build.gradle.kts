@@ -134,6 +134,9 @@ android {
         }
 
         named("release") {
+            // DEEDO: own app id and name, signed with the CI debug key so the APK is installable.
+            applicationIdSuffix = ".deedo"
+            signingConfig = signingConfigs.getByName("debug")
             versionNameSuffix = projectVersionNameSuffix
 
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -143,7 +146,7 @@ android {
             resValue("mipmap", "floris_app_icon", "@mipmap/ic_app_icon_stable")
             resValue("mipmap", "floris_app_icon_round", "@mipmap/ic_app_icon_stable_round")
             resValue("drawable", "floris_app_icon_foreground", "@drawable/ic_app_icon_stable_foreground")
-            resValue("string", "floris_app_name", "@string/app_name")
+            resValue("string", "floris_app_name", "DEEDO Keyboard")
         }
 
         create("benchmark") {
