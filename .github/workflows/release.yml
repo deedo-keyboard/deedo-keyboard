@@ -36,7 +36,9 @@ jobs:
           mkdir -p lib/snygg/src/main/res/font
           curl -fsSL "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf" -o lib/snygg/src/main/res/font/inter.ttf
           curl -fsSL "https://raw.githubusercontent.com/google/fonts/main/ofl/marhey/Marhey%5Bwght%5D.ttf" -o lib/snygg/src/main/res/font/marhey.ttf
-          ls -l lib/snygg/src/main/res/font
+          mkdir -p app/src/main/res/font
+          curl -fsSL "https://github.com/mozilla/twemoji-colr/releases/download/v0.7.0/Twemoji.Mozilla.ttf" -o app/src/main/res/font/twemoji.ttf
+          ls -l lib/snygg/src/main/res/font app/src/main/res/font
       - name: Build optimized APK (release)
         run: ./gradlew assembleRelease
       - name: Publish APK to the latest release
