@@ -343,8 +343,8 @@ private fun TextKeyButton(
                 val spaceBarMode by prefs.keyboard.spaceBarMode.observeAsState()
                 when (spaceBarMode) {
                     SpaceBarMode.NOTHING -> return@let
-                    SpaceBarMode.CURRENT_LANGUAGE -> {}
-                    SpaceBarMode.SPACE_BAR_KEY -> customLabel = "␣"
+                    SpaceBarMode.CURRENT_LANGUAGE -> customLabel = "DEEDO"
+                    SpaceBarMode.SPACE_BAR_KEY -> customLabel = "DEEDO"
                 }
             }
             SnyggText(
