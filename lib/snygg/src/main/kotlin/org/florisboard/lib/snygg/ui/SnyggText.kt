@@ -69,7 +69,12 @@ fun SnyggText(
             fontSize = style.fontSize(),
             fontStyle = style.fontStyle(),
             fontWeight = style.fontWeight(),
-            fontFamily = style.fontFamily(LocalSnyggPreloadedCustomFontFamilies.current),
+            fontFamily = if (text == "DEEDO") {
+                DeedoFonts.marhey
+            } else {
+                val themeFamily = style.fontFamily(LocalSnyggPreloadedCustomFontFamilies.current)
+                if (themeFamily == null || themeFamily == FontFamily.Default) DeedoFonts.inter else themeFamily
+            },
             letterSpacing = style.letterSpacing(),
             lineHeight = style.lineHeight(),
             textAlign = style.textAlign(),
