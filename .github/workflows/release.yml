@@ -31,6 +31,12 @@ jobs:
         with:
           path: ~/.android/debug.keystore
           key: deedo-debug-keystore-v1
+      - name: Download open-source fonts (Inter and Marhey, SIL OFL)
+        run: |
+          mkdir -p lib/snygg/src/main/res/font
+          curl -fsSL "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf" -o lib/snygg/src/main/res/font/inter.ttf
+          curl -fsSL "https://raw.githubusercontent.com/google/fonts/main/ofl/marhey/Marhey%5Bwght%5D.ttf" -o lib/snygg/src/main/res/font/marhey.ttf
+          ls -l lib/snygg/src/main/res/font
       - name: Build optimized APK (release)
         run: ./gradlew assembleRelease
       - name: Publish APK to the latest release
